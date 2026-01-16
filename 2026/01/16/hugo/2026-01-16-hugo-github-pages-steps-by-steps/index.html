@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:site_name" content="Meng Blog">
+    <meta property="og:type" content="article">
+
+    
+    <meta property="og:image" content="https://irxvek-meng.github.io//img/home-bg-jeep.jpg">
+    <meta property="twitter:image" content="https://irxvek-meng.github.io//img/home-bg-jeep.jpg" />
+    
+
+    
+    <meta name="title" content="Hugo &#43; GitHub Pages 搭建个人博客" />
+    <meta property="og:title" content="Hugo &#43; GitHub Pages 搭建个人博客" />
+    <meta property="twitter:title" content="Hugo &#43; GitHub Pages 搭建个人博客" />
+    
+
+    
+    <meta name="description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。">
+    <meta property="og:description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。" />
+    <meta property="twitter:description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。" />
+    
+
+    <meta property="og:url" content="https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/" />
+
+    
+    <meta property="twitter:card" content="summary" />
+    
+    
+
+    <meta name="keyword"  content="杨猛, yangmeng, yangmeng, , 杨猛的网络日志, 杨猛的博客, Yangmeng Blog, 博客, 个人网站, 互联网, Web">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>Hugo &#43; GitHub Pages 搭建个人博客 | 杨猛的博客 | Yangmeng Blog</title>
+
+    <link rel="canonical" href="/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/">
+
+    
+
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    
+    <link rel="stylesheet" href="/css/hugo-theme-cleanwhite.min.css">
+
+    
+    <link rel="stylesheet" href="/css/zanshang.min.css">
+
+    
+    <link rel="stylesheet" href="/css/font-awesome.all.min.css">
+
+    
+    
+    
+    
+
+    
+    <script src="/js/jquery.min.js"></script>
+
+    
+    <script src="/js/bootstrap.min.js"></script>
+
+    
+    <script src="/js/hux-blog.min.js"></script>
+
+    
+    <script src="/js/lazysizes.min.js"></script>
+
+    
+    
+
+</head>
+
+
+
+
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+    <div class="container-fluid">
+        
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Meng Blog</a>
+        </div>
+
+        
+        
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">All Posts</a>
+                    </li>
+                    
+                        
+                    
+                    
+		    
+                        <li><a href="/archive//">ARCHIVE</a></li>
+                    
+                        <li><a href="/notes//">NOTES</a></li>
+                    
+                        <li><a href="/about//">ABOUT</a></li>
+                    
+		            <li>
+                        <a href="/search"><i class="fa fa-search"></i></a>
+		           </li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    
+</nav>
+<script>
+    
+    
+    
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    $toggle.addEventListener('click', handleMagic)
+    function handleMagic(e){
+        if ($navbar.className.indexOf('in') > 0) {
+        
+            $navbar.className = " ";
+            
+            setTimeout(function(){
+                
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        }else{
+        
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+</script>
+
+
+
+
+<style type="text/css">
+    header.intro-header {
+        background-image: url('/img/home-bg-jeep.jpg')
+    }
+</style>
+
+<header class="intro-header" >
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                    </div>
+                    <h1>Hugo &#43; GitHub Pages 搭建个人博客</h1>
+                    <h2 class="subheading"></h2>
+                    <span class="meta">
+                        
+                            Posted by 
+                            
+                                杨猛
+                             
+                            on 
+                            Friday, January 16, 2026
+                            
+                            
+                            
+                            
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+
+<article>
+    <div class="container">
+        <div class="row">
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                
+                <h2 id="参考资源">参考资源</h2>
+<ol>
+<li><a href="https://blog.jaxiu.cn/blog/2025-07/%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%E4%BD%BF%E7%94%A8-hugo-%E5%92%8C-github-pages-%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/">从零到一：使用 Hugo 和 GitHub Pages 搭建个人博客</a>。</li>
+<li><a href="https://hugo.opendocs.io/getting-started/quick-start/">Hugo 中文文档</a></li>
+<li><a href="https://github.com/zhaohuabing/hugo-theme-cleanwhite">hugo-theme-cleanwhite</a></li>
+</ol>
+<h2 id="环境说明">环境说明</h2>
+<h3 id="使用场景">使用场景</h3>
+<p>你有多个 Git 账号（GitHub、Gitee），需要在同一台电脑上管理不同账号的代码推送。</p>
+<h3 id="涉及的仓库">涉及的仓库</h3>
+<ul>
+<li><strong>源码仓库</strong>：存放 Hugo 博客源文件（Markdown、配置、主题等）</li>
+<li><strong>GitHub Pages 仓库</strong>：存放生成的静态网站文件（<code>username.github.io</code>）</li>
+</ul>
+<hr>
+<h2 id="ssh-多账号配置">SSH 多账号配置</h2>
+<h3 id="1-为每个账号生成独立的-ssh-密钥">1. 为每个账号生成独立的 SSH 密钥</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># GitHub 个人账号</span>
+</span></span><span style="display:flex;"><span>ssh-keygen -t ed25519 -C <span style="color:#f1fa8c">&#34;your_github@gmail.com&#34;</span> -f ~/.ssh/id_ed25519_github_personal
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># GitHub 工作账号（如果有）</span>
+</span></span><span style="display:flex;"><span>ssh-keygen -t ed25519 -C <span style="color:#f1fa8c">&#34;work@company.com&#34;</span> -f ~/.ssh/id_ed25519_github_work
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># Gitee 账号</span>
+</span></span><span style="display:flex;"><span>ssh-keygen -t ed25519 -C <span style="color:#f1fa8c">&#34;your_gitee@example.com&#34;</span> -f ~/.ssh/id_ed25519_gitee
+</span></span></code></pre></div><p><strong>操作提示：</strong></p>
+<ul>
+<li>执行命令后会提示输入密码（passphrase），可以直接按回车不设置</li>
+<li>每个命令会生成两个文件：私钥和公钥（<code>.pub</code> 后缀）</li>
+</ul>
+<h3 id="2-将公钥添加到对应平台">2. 将公钥添加到对应平台</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 查看公钥内容</span>
+</span></span><span style="display:flex;"><span>cat ~/.ssh/id_ed25519_github_personal.pub
+</span></span></code></pre></div><p>复制输出的内容，然后：</p>
+<ul>
+<li><strong>GitHub</strong>：Settings → SSH and GPG keys → New SSH key → 粘贴公钥</li>
+<li><strong>Gitee</strong>：设置 → SSH 公钥 → 添加公钥 → 粘贴公钥</li>
+</ul>
+<h3 id="3-配置-ssh-config-文件">3. 配置 SSH Config 文件</h3>
+<p>创建或编辑 <code>~/.ssh/config</code> 文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 使用 nano 编辑器</span>
+</span></span><span style="display:flex;"><span>nano ~/.ssh/config
+</span></span></code></pre></div><p>添加以下内容：</p>
+<pre tabindex="0"><code># GitHub 个人账号
+Host github-personal
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_personal
+
+# GitHub 工作账号
+Host github-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_work
+
+# Gitee 账号
+Host gitee.com
+    HostName gitee.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_gitee
+</code></pre><p><strong>保存文件：</strong></p>
+<ul>
+<li>按 <code>Ctrl + X</code></li>
+<li>按 <code>Y</code> 确认保存</li>
+<li>按 <code>Enter</code> 确认文件名</li>
+</ul>
+<h3 id="4-测试连接">4. 测试连接</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 测试 GitHub 个人账号</span>
+</span></span><span style="display:flex;"><span>ssh -T git@github-personal
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 测试 Gitee 账号</span>
+</span></span><span style="display:flex;"><span>ssh -T git@gitee.com
+</span></span></code></pre></div><p>成功的话会看到类似 <code>Hi username! You've successfully authenticated</code> 的消息。</p>
+<hr>
+<h2 id="仓库结构说明">仓库结构说明</h2>
+<h3 id="完整的项目结构">完整的项目结构</h3>
+<pre tabindex="0"><code>hugo-blog/                          # 源码仓库（你自己命名）
+├── .git/                           # 源码仓库的 Git 信息
+├── .gitignore                      # 忽略文件（需要添加 public/）
+├── config.toml                     # Hugo 配置文件
+├── content/                        # 博客文章目录
+│   └── posts/                      # 文章存放位置
+├── themes/                         # 主题目录
+│   └── hugo-theme-cleanwhite/      # 主题（作为子模块）
+├── deploy.sh                       # 部署脚本
+└── public/                         # GitHub Pages 仓库（独立的 Git 仓库）
+    └── .git/                       # 指向 username.github.io 仓库
+</code></pre><h3 id="两个仓库的关系">两个仓库的关系</h3>
+<ol>
+<li>
+<p><strong>源码仓库</strong>（如 <code>hugo-blog</code>）</p>
+<ul>
+<li>存放所有源文件</li>
+<li>可以是私有仓库</li>
+<li>推送到 GitHub/Gitee 等任意平台</li>
+</ul>
+</li>
+<li>
+<p><strong>GitHub Pages 仓库</strong>（<code>username.github.io</code>）</p>
+<ul>
+<li>只存放 Hugo 生成的静态文件</li>
+<li><strong>必须是公开仓库</strong></li>
+<li><strong>仓库名必须是 <code>你的GitHub用户名.github.io</code></strong></li>
+<li>实际存在于源码仓库的 <code>public/</code> 目录中</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="初始化项目">初始化项目</h2>
+<h3 id="步骤-1创建-github-pages-仓库">步骤 1：创建 GitHub Pages 仓库</h3>
+<ol>
+<li>登录 GitHub</li>
+<li>创建新仓库，名称必须是：<code>你的用户名.github.io</code>
+<ul>
+<li>例如：<code>irxvek-meng.github.io</code></li>
+</ul>
+</li>
+<li><strong>必须选择 Public（公开）</strong></li>
+<li>不要初始化 README、.gitignore 等文件</li>
+</ol>
+<h3 id="步骤-2创建源码仓库可选">步骤 2：创建源码仓库（可选）</h3>
+<p>如果你想单独管理源代码：</p>
+<ol>
+<li>在 GitHub 或 Gitee 创建一个新仓库（如 <code>hugo-blog</code>）</li>
+<li>可以是私有或公开</li>
+<li>同样不要初始化任何文件</li>
+</ol>
+<h3 id="步骤-3初始化本地-hugo-项目">步骤 3：初始化本地 Hugo 项目</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 创建 Hugo 站点</span>
+</span></span><span style="display:flex;"><span>hugo new site hugo-blog
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> hugo-blog
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 初始化 Git</span>
+</span></span><span style="display:flex;"><span>git init
+</span></span></code></pre></div><h3 id="步骤-4添加主题使用子模块">步骤 4：添加主题（使用子模块）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 添加主题作为子模块</span>
+</span></span><span style="display:flex;"><span>git submodule add https://github.com/zhaohuabing/hugo-theme-cleanwhite.git themes/hugo-theme-cleanwhite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 或者使用你自己的 SSH Host</span>
+</span></span><span style="display:flex;"><span>git submodule add git@github-personal:zhaohuabing/hugo-theme-cleanwhite.git themes/hugo-theme-cleanwhite
+</span></span></code></pre></div><h3 id="步骤-5配置-gitignore">步骤 5：配置 .gitignore</h3>
+<p>创建 <code>.gitignore</code> 文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 创建文件</span>
+</span></span><span style="display:flex;"><span>nano .gitignore
+</span></span></code></pre></div><p>添加以下内容：</p>
+<pre tabindex="0"><code># Hugo 生成的文件
+public/
+resources/_gen/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+</code></pre><h3 id="步骤-6关联源码远程仓库">步骤 6：关联源码远程仓库</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 添加源码仓库的远程地址（使用你配置的 SSH Host）</span>
+</span></span><span style="display:flex;"><span>git remote add origin git@github-personal:你的用户名/hugo-blog.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 首次提交源代码</span>
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#f1fa8c">&#34;Initial commit&#34;</span>
+</span></span><span style="display:flex;"><span>git push -u origin main
+</span></span></code></pre></div><h3 id="步骤-7设置-public-目录为-github-pages-仓库">步骤 7：设置 public 目录为 GitHub Pages 仓库</h3>
+<p><strong>方法 A：直接克隆（推荐，最简单）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 确保在源码仓库根目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 克隆 GitHub Pages 仓库到 public 目录</span>
+</span></span><span style="display:flex;"><span>git clone git@github-personal:你的用户名/你的用户名.github.io.git public
+</span></span></code></pre></div><p><strong>方法 B：使用 Git Worktree（高级）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 添加远程仓库别名</span>
+</span></span><span style="display:flex;"><span>git remote add public-repo git@github-personal:你的用户名/你的用户名.github.io.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 创建 worktree</span>
+</span></span><span style="display:flex;"><span>git worktree add -B main public public-repo/main
+</span></span></code></pre></div><hr>
+<h2 id="部署脚本说明">部署脚本说明</h2>
+<h3 id="创建部署脚本">创建部署脚本</h3>
+<p>创建 <code>deploy.sh</code> 文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nano deploy.sh
+</span></span></code></pre></div><p>添加以下内容：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#ff79c6">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#ff79c6"></span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">set</span> -e  <span style="color:#6272a4"># 遇到错误立即退出</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 接收 commit message</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">MSG</span><span style="color:#ff79c6">=</span><span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$1</span><span style="color:#f1fa8c">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">if</span> <span style="color:#ff79c6">[</span> -z <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$MSG</span><span style="color:#f1fa8c">&#34;</span> <span style="color:#ff79c6">]</span>; <span style="color:#ff79c6">then</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;使用方法: ./deploy.sh \&#34;你的提交信息\&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#8be9fd;font-style:italic">exit</span> <span style="color:#bd93f9">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 1. 构建网站</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;正在构建网站...&#34;</span>
+</span></span><span style="display:flex;"><span>hugo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 2. 进入 public 目录（GitHub Pages 仓库）</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> public
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 3. 提交并推送生成的网站到 GitHub Pages</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;正在推送到 GitHub Pages...&#34;</span>
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$MSG</span><span style="color:#f1fa8c">&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 4. 返回源码仓库根目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> ..
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 5. 提交并推送源代码</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;正在推送源代码...&#34;</span>
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#f1fa8c">&#34;</span><span style="color:#8be9fd;font-style:italic">$MSG</span><span style="color:#f1fa8c">&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;部署完成！&#34;</span>
+</span></span></code></pre></div><h3 id="赋予执行权限">赋予执行权限</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod +x deploy.sh
+</span></span></code></pre></div><h3 id="脚本工作原理">脚本工作原理</h3>
+<p>这个脚本做了两次推送：</p>
+<ol>
+<li>
+<p><strong>第一次推送</strong>：</p>
+<ul>
+<li>进入 <code>public/</code> 目录</li>
+<li>将 Hugo 生成的静态文件推送到 <code>username.github.io</code> 仓库</li>
+<li>这些文件会被 GitHub Pages 自动发布</li>
+</ul>
+</li>
+<li>
+<p><strong>第二次推送</strong>：</p>
+<ul>
+<li>返回源码仓库根目录</li>
+<li>将源代码（Markdown、配置等）推送到源码仓库</li>
+<li>用于备份和版本控制</li>
+</ul>
+</li>
+</ol>
+<h3 id="为什么-public-可以独立推送">为什么 public 可以独立推送？</h3>
+<p>因为 <code>public/</code> 目录本身就是一个独立的 Git 仓库：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 验证 public 是独立仓库</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> public
+</span></span><span style="display:flex;"><span>git remote -v    <span style="color:#6272a4"># 会显示 username.github.io 的地址</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> ..
+</span></span><span style="display:flex;"><span>git remote -v    <span style="color:#6272a4"># 会显示源码仓库的地址</span>
+</span></span></code></pre></div><hr>
+<h2 id="常用命令参考">常用命令参考</h2>
+<h3 id="使用部署脚本">使用部署脚本</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 构建并部署（一键操作）</span>
+</span></span><span style="display:flex;"><span>./deploy.sh <span style="color:#f1fa8c">&#34;添加新文章：我的第一篇博客&#34;</span>
+</span></span></code></pre></div><h3 id="手动操作流程">手动操作流程</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 1. 生成静态文件</span>
+</span></span><span style="display:flex;"><span>hugo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 2. 推送到 GitHub Pages</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> public
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#f1fa8c">&#34;更新网站&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> ..
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 3. 推送源代码</span>
+</span></span><span style="display:flex;"><span>git add .
+</span></span><span style="display:flex;"><span>git commit -m <span style="color:#f1fa8c">&#34;更新源代码&#34;</span>
+</span></span><span style="display:flex;"><span>git push origin main
+</span></span></code></pre></div><h3 id="创建新文章">创建新文章</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 创建新文章</span>
+</span></span><span style="display:flex;"><span>hugo new posts/my-first-post.md
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 编辑文章</span>
+</span></span><span style="display:flex;"><span>nano content/posts/my-first-post.md
+</span></span></code></pre></div><h3 id="本地预览">本地预览</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 启动本地服务器（包括草稿）</span>
+</span></span><span style="display:flex;"><span>hugo server -D
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 浏览器访问 http://localhost:1313</span>
+</span></span></code></pre></div><h3 id="查看-git-状态">查看 Git 状态</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 查看源码仓库状态</span>
+</span></span><span style="display:flex;"><span>git status
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 查看 public 仓库状态</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> public
+</span></span><span style="display:flex;"><span>git status
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> ..
+</span></span></code></pre></div><h3 id="配置仓库级别的用户信息">配置仓库级别的用户信息</h3>
+<p>每个仓库可以使用不同的用户名和邮箱：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 在源码仓库</span>
+</span></span><span style="display:flex;"><span>git config user.name <span style="color:#f1fa8c">&#34;你的名字&#34;</span>
+</span></span><span style="display:flex;"><span>git config user.email <span style="color:#f1fa8c">&#34;your@email.com&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 在 public 目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> public
+</span></span><span style="display:flex;"><span>git config user.name <span style="color:#f1fa8c">&#34;你的名字&#34;</span>
+</span></span><span style="display:flex;"><span>git config user.email <span style="color:#f1fa8c">&#34;your@email.com&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> ..
+</span></span></code></pre></div><hr>
+<h2 id="故障排查">故障排查</h2>
+<h3 id="问题-1permission-denied-publickey">问题 1：permission denied (publickey)</h3>
+<p><strong>原因</strong>：SSH 密钥未正确配置</p>
+<p><strong>解决</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 检查 SSH 配置</span>
+</span></span><span style="display:flex;"><span>cat ~/.ssh/config
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 测试连接</span>
+</span></span><span style="display:flex;"><span>ssh -T git@github-personal
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 查看已加载的密钥</span>
+</span></span><span style="display:flex;"><span>ssh-add -l
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 如果为空，手动添加密钥</span>
+</span></span><span style="display:flex;"><span>ssh-add ~/.ssh/id_ed25519_github_personal
+</span></span></code></pre></div><h3 id="问题-2remote-origin-already-exists">问题 2：remote origin already exists</h3>
+<p><strong>原因</strong>：已存在同名的 remote</p>
+<p><strong>解决</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 方法 1：删除后重新添加</span>
+</span></span><span style="display:flex;"><span>git remote remove origin
+</span></span><span style="display:flex;"><span>git remote add origin git@github-personal:用户名/仓库名.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 方法 2：直接修改 URL</span>
+</span></span><span style="display:flex;"><span>git remote set-url origin git@github-personal:用户名/仓库名.git
+</span></span></code></pre></div><h3 id="问题-3fatal-themesxxx-already-exists-in-the-index">问题 3：fatal: &rsquo;themes/xxx&rsquo; already exists in the index</h3>
+<p><strong>原因</strong>：主题目录在 Git 索引中，无法添加为子模块</p>
+<p><strong>解决</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 从索引中移除</span>
+</span></span><span style="display:flex;"><span>git rm -rf --cached themes/hugo-theme-cleanwhite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 删除目录</span>
+</span></span><span style="display:flex;"><span>rm -rf themes/hugo-theme-cleanwhite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 重新添加为子模块</span>
+</span></span><span style="display:flex;"><span>git submodule add https://github.com/zhaohuabing/hugo-theme-cleanwhite.git themes/hugo-theme-cleanwhite
+</span></span></code></pre></div><h3 id="问题-4github-pages-网站不显示">问题 4：GitHub Pages 网站不显示</h3>
+<p><strong>检查清单</strong>：</p>
+<ol>
+<li>仓库名必须是 <code>username.github.io</code></li>
+<li>仓库必须是 Public（公开）</li>
+<li>在仓库 Settings → Pages 中检查：
+<ul>
+<li>Source 应该是 <code>Deploy from a branch</code></li>
+<li>Branch 应该是 <code>main</code> 或 <code>master</code></li>
+<li>根目录应该是 <code>/ (root)</code></li>
+</ul>
+</li>
+<li>等待 1-2 分钟让 GitHub Pages 构建完成</li>
+</ol>
+<h3 id="问题-5nano-编辑器如何退出">问题 5：nano 编辑器如何退出</h3>
+<ul>
+<li>保存并退出：<code>Ctrl + X</code> → <code>Y</code> → <code>Enter</code></li>
+<li>只退出不保存：<code>Ctrl + X</code> → <code>N</code></li>
+<li>只保存不退出：<code>Ctrl + O</code> → <code>Enter</code></li>
+</ul>
+<h3 id="问题-6终端显示-end-如何退出">问题 6：终端显示 (END) 如何退出</h3>
+<p><strong>原因</strong>：正在使用分页查看器（less 或 more）</p>
+<p><strong>解决</strong>：按 <code>q</code> 键退出</p>
+<h3 id="问题-7crlf-will-be-replaced-by-lf-警告">问题 7：CRLF will be replaced by LF 警告</h3>
+<p><strong>原因</strong>：Windows 和 Unix 系统换行符差异</p>
+<p><strong>解决</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># Mac/Linux 系统</span>
+</span></span><span style="display:flex;"><span>git config core.autocrlf input
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># Windows 系统</span>
+</span></span><span style="display:flex;"><span>git config core.autocrlf <span style="color:#8be9fd;font-style:italic">true</span>
+</span></span></code></pre></div><hr>
+<h2 id="完整工作流程示例">完整工作流程示例</h2>
+<h3 id="第一次部署">第一次部署</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 1. 创建 Hugo 站点</span>
+</span></span><span style="display:flex;"><span>hugo new site hugo-blog
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">cd</span> hugo-blog
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 2. 初始化 Git</span>
+</span></span><span style="display:flex;"><span>git init
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 3. 添加主题</span>
+</span></span><span style="display:flex;"><span>git submodule add https://github.com/zhaohuabing/hugo-theme-cleanwhite.git themes/hugo-theme-cleanwhite
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 4. 配置 Hugo（编辑 config.toml）</span>
+</span></span><span style="display:flex;"><span>nano config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 5. 创建 .gitignore</span>
+</span></span><span style="display:flex;"><span><span style="color:#8be9fd;font-style:italic">echo</span> <span style="color:#f1fa8c">&#34;public/&#34;</span> &gt; .gitignore
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 6. 克隆 GitHub Pages 仓库到 public</span>
+</span></span><span style="display:flex;"><span>git clone git@github-personal:你的用户名/你的用户名.github.io.git public
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 7. 创建部署脚本</span>
+</span></span><span style="display:flex;"><span>nano deploy.sh  <span style="color:#6272a4"># 粘贴上面的脚本内容</span>
+</span></span><span style="display:flex;"><span>chmod +x deploy.sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 8. 关联源码远程仓库</span>
+</span></span><span style="display:flex;"><span>git remote add origin git@github-personal:你的用户名/hugo-blog.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 9. 首次部署</span>
+</span></span><span style="display:flex;"><span>./deploy.sh <span style="color:#f1fa8c">&#34;Initial commit&#34;</span>
+</span></span></code></pre></div><h3 id="日常写作流程">日常写作流程</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#6272a4"># 1. 创建新文章</span>
+</span></span><span style="display:flex;"><span>hugo new posts/my-article.md
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 2. 编辑文章</span>
+</span></span><span style="display:flex;"><span>nano content/posts/my-article.md
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 3. 本地预览</span>
+</span></span><span style="display:flex;"><span>hugo server -D
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6272a4"># 4. 满意后部署</span>
+</span></span><span style="display:flex;"><span>./deploy.sh <span style="color:#f1fa8c">&#34;添加新文章：文章标题&#34;</span>
+</span></span></code></pre></div><hr>
+<h2 id="附录">附录</h2>
+<h3 id="ssh-config-完整示例">SSH Config 完整示例</h3>
+<pre tabindex="0"><code># GitHub 个人账号
+Host github-personal
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_personal
+    AddKeysToAgent yes
+
+# GitHub 工作账号
+Host github-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_work
+    AddKeysToAgent yes
+
+# Gitee 账号
+Host gitee.com
+    HostName gitee.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_gitee
+    AddKeysToAgent yes
+
+# GitHub 默认（可选）
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_personal
+    AddKeysToAgent yes
+</code></pre><h3 id="hugo-基本配置示例">Hugo 基本配置示例</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>baseURL = <span style="color:#f1fa8c">&#34;https://你的用户名.github.io/&#34;</span>
+</span></span><span style="display:flex;"><span>languageCode = <span style="color:#f1fa8c">&#34;zh-cn&#34;</span>
+</span></span><span style="display:flex;"><span>title = <span style="color:#f1fa8c">&#34;我的博客&#34;</span>
+</span></span><span style="display:flex;"><span>theme = <span style="color:#f1fa8c">&#34;hugo-theme-cleanwhite&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[params]
+</span></span><span style="display:flex;"><span>  header_image = <span style="color:#f1fa8c">&#34;img/home-bg.jpg&#34;</span>
+</span></span><span style="display:flex;"><span>  title = <span style="color:#f1fa8c">&#34;我的博客&#34;</span>
+</span></span><span style="display:flex;"><span>  slogan = <span style="color:#f1fa8c">&#34;记录生活，分享技术&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[[menu.main]]
+</span></span><span style="display:flex;"><span>  name = <span style="color:#f1fa8c">&#34;首页&#34;</span>
+</span></span><span style="display:flex;"><span>  url = <span style="color:#f1fa8c">&#34;/&#34;</span>
+</span></span><span style="display:flex;"><span>  weight = <span style="color:#bd93f9">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[[menu.main]]
+</span></span><span style="display:flex;"><span>  name = <span style="color:#f1fa8c">&#34;归档&#34;</span>
+</span></span><span style="display:flex;"><span>  url = <span style="color:#f1fa8c">&#34;/post/&#34;</span>
+</span></span><span style="display:flex;"><span>  weight = <span style="color:#bd93f9">2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[[menu.main]]
+</span></span><span style="display:flex;"><span>  name = <span style="color:#f1fa8c">&#34;关于&#34;</span>
+</span></span><span style="display:flex;"><span>  url = <span style="color:#f1fa8c">&#34;/about/&#34;</span>
+</span></span><span style="display:flex;"><span>  weight = <span style="color:#bd93f9">3</span>
+</span></span></code></pre></div><h3 id="文章-front-matter-示例">文章 Front Matter 示例</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">title</span>: <span style="color:#f1fa8c">&#34;我的第一篇文章&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">date</span>: 2025-01-16T13:00:00<span style="color:#bd93f9">+08</span>:<span style="color:#bd93f9">00</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">draft</span>: <span style="color:#ff79c6">false</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">tags</span>: [<span style="color:#f1fa8c">&#34;技术&#34;</span>, <span style="color:#f1fa8c">&#34;博客&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">categories</span>: [<span style="color:#f1fa8c">&#34;教程&#34;</span>]
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>这里是文章内容...
+</span></span></code></pre></div><hr>
+<h2 id="总结">总结</h2>
+<p>这份指南涵盖了从 SSH 配置到 Hugo 博客部署的完整流程。关键要点：</p>
+<ol>
+<li><strong>SSH 多账号</strong>：通过配置不同的 Host 来区分不同账号</li>
+<li><strong>两个仓库</strong>：源码仓库和 GitHub Pages 仓库是独立的</li>
+<li><strong>public 目录</strong>：是 GitHub Pages 仓库的本地副本</li>
+<li><strong>部署脚本</strong>：一键完成构建和双推送操作</li>
+</ol>
+
+                
+
+                
+
+                
+
+
+
+
+<link href="https://xxx.xxx.com/dist/Artalk.css" rel="stylesheet" />
+<script src="https://xxx.xxx.com/dist/Artalk.js"></script>
+
+
+<div id="Comments"></div>
+
+<script>
+    Artalk.init({
+        el: '#Comments',
+        pageKey: 'https:\/\/irxvek-meng.github.io\/2026\/01\/16\/hugo\/2026-01-16-hugo-github-pages-steps-by-steps\/',
+        pageTitle: 'Hugo \u002b GitHub Pages 搭建个人博客',
+        server: 'https:\/\/xxx.xxx.com',
+        site: 'xxx blog',
+    })
+</script>
+
+
+            </div>
+
+            
+            
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <hr class="hidden-sm hidden-xs">
+                    <h5>
+                        <a class="catalog-toggle" href="#">CATALOG</a>
+                    </h5>
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+            
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                
+                
+
+                
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+                    <li>
+                        <a href="mailto:irxvek3x@gmail.com">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		           
+                    
+                    
+                    
+                    
+
+		            
+                    
+                    
+                    <li>
+                        <a target="_blank" href="https://github.com/irxvek-meng">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		            
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+            
+            
+            
+           
+                   <li>
+                       <a href='' rel="alternate" type="application/rss+xml" title="Meng Blog" >
+                           <span class="fa-stack fa-lg">
+                               <i class="fas fa-circle fa-stack-2x"></i>
+                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+                           </span>
+                       </a>
+                   </li>
+            
+             </ul>
+		<p class="copyright text-muted">
+                    Copyright &copy; Meng Blog 2026
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+    function loadAsync(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+
+
+
+
+
+<script>
+    
+    if($('#tag_cloud').length !== 0){
+        loadAsync("/js/jquery.tagcloud.js",function(){
+            $.fn.tagcloud.defaults = {
+                
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+
+<script>
+    loadAsync("https://cdn.jsdelivr.net/npm/fastclick@1.0.6/lib/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+
+
+
+
+<script type="text/javascript">
+    function generateCatalog(selector) {
+
+        
+        
+        
+        
+            _containerSelector = 'div.post-container'
+        
+
+        
+        var P = $(_containerSelector), a, n, t, l, i, c;
+        a = P.find('h1,h2,h3,h4,h5,h6');
+
+        
+        $(selector).html('')
+
+        
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#" + $(this).prop('id');
+            t = $(this).text();
+            c = $('<a href="' + i + '" rel="nofollow" title="' + t + '">' + t + '</a>');
+            l = $('<li class="' + n + '_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;
+    }
+
+    generateCatalog(".catalog-body");
+
+    
+    $(".catalog-toggle").click((function (e) {
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    
+
+
+    loadAsync("\/js\/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

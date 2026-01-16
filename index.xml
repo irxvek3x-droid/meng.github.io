@@ -6,13 +6,13 @@
     <description>Recent content on Meng Blog</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Jan 2019 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 16 Jan 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://irxvek-meng.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Clean White Theme for Hugo</title>
-      <link>https://irxvek-meng.github.io/post/readme/</link>
-      <pubDate>Wed, 09 Jan 2019 00:00:00 +0000</pubDate>
-      <guid>https://irxvek-meng.github.io/post/readme/</guid>
+      <title>Hugo &#43; GitHub Pages 搭建个人博客</title>
+      <link>https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/</link>
+      <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/</guid>
       <description></description>
     </item>
     <item>
@@ -21,13 +21,6 @@
       <pubDate>Wed, 09 Jan 2019 00:00:00 +0000</pubDate>
       <guid>https://irxvek-meng.github.io/scene/readme/</guid>
       <description></description>
-    </item>
-    <item>
-      <title>Lorem Ipsum 段落</title>
-      <link>https://irxvek-meng.github.io/2017/11/03/hello-world/</link>
-      <pubDate>Sat, 04 Nov 2017 00:00:00 +0000</pubDate>
-      <guid>https://irxvek-meng.github.io/2017/11/03/hello-world/</guid>
-      <description>&lt;h1 id=&#34;从-1500-年代起用的标准-lorem-ipsum-段落&#34;&gt;从 1500 年代起用的标准 Lorem Ipsum 段落&lt;/h1&gt;&#xA;&lt;p&gt;&amp;ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.&amp;rdquo;&lt;/p&gt;</description>
     </item>
     <item>
       <title></title>
