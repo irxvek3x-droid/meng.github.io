@@ -9,6 +9,13 @@
     <lastBuildDate>Fri, 16 Jan 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://irxvek-meng.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>docker 入门</title>
+      <link>https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-docker-started/</link>
+      <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>
+      <guid>https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-docker-started/</guid>
+      <description>&lt;p&gt;简单来说，“使用 Docker 部署项目”就是：&lt;br&gt;&#xA;把你的应用程序 + 运行环境 + 配置依赖，一起打包成一个标准化的容器镜像，然后在任意支持 Docker 的环境中运行这个镜像，从而发布和交付你的项目。&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Hugo &#43; GitHub Pages 搭建个人博客</title>
       <link>https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/</link>
       <pubDate>Fri, 16 Jan 2026 00:00:00 +0000</pubDate>

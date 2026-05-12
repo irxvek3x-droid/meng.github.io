@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <meta property="og:site_name" content="Meng Blog">
+    <meta property="og:type" content="article">
+
+    
+    <meta property="og:image" content="https://irxvek-meng.github.io//img/home-bg-jeep.jpg">
+    <meta property="twitter:image" content="https://irxvek-meng.github.io//img/home-bg-jeep.jpg" />
+    
+
+    
+    <meta name="title" content="docker 入门" />
+    <meta property="og:title" content="docker 入门" />
+    <meta property="twitter:title" content="docker 入门" />
+    
+
+    
+    <meta name="description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。">
+    <meta property="og:description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。" />
+    <meta property="twitter:description" content="杨猛，程序员, 开源爱好者，生活探险家 | 这里是 杨猛 的博客，与你一起发现更大的世界。" />
+    
+
+    <meta property="og:url" content="https://irxvek-meng.github.io/2026/01/16/hugo/2026-01-16-docker-started/" />
+
+    
+    <meta property="twitter:card" content="summary" />
+    
+    
+
+    <meta name="keyword"  content="杨猛, yangmeng, yangmeng, , 杨猛的网络日志, 杨猛的博客, Yangmeng Blog, 博客, 个人网站, 互联网, Web">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>docker 入门 | 杨猛的博客 | Yangmeng Blog</title>
+
+    <link rel="canonical" href="/2026/01/16/hugo/2026-01-16-docker-started/">
+
+    
+
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    
+    <link rel="stylesheet" href="/css/hugo-theme-cleanwhite.min.css">
+
+    
+    <link rel="stylesheet" href="/css/zanshang.min.css">
+
+    
+    <link rel="stylesheet" href="/css/font-awesome.all.min.css">
+
+    
+    
+    
+    
+
+    
+    <script src="/js/jquery.min.js"></script>
+
+    
+    <script src="/js/bootstrap.min.js"></script>
+
+    
+    <script src="/js/hux-blog.min.js"></script>
+
+    
+    <script src="/js/lazysizes.min.js"></script>
+
+    
+    
+
+</head>
+
+
+
+
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+    <div class="container-fluid">
+        
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">Meng Blog</a>
+        </div>
+
+        
+        
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">All Posts</a>
+                    </li>
+                    
+                        
+                    
+                    
+		    
+                        <li><a href="/archive//">ARCHIVE</a></li>
+                    
+                        <li><a href="/notes//">NOTES</a></li>
+                    
+                        <li><a href="/about//">ABOUT</a></li>
+                    
+		            <li>
+                        <a href="/search"><i class="fa fa-search"></i></a>
+		           </li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    
+</nav>
+<script>
+    
+    
+    
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    $toggle.addEventListener('click', handleMagic)
+    function handleMagic(e){
+        if ($navbar.className.indexOf('in') > 0) {
+        
+            $navbar.className = " ";
+            
+            setTimeout(function(){
+                
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        }else{
+        
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+</script>
+
+
+
+
+<style type="text/css">
+    header.intro-header {
+        background-image: url('/img/home-bg-jeep.jpg')
+    }
+</style>
+
+<header class="intro-header" >
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                    </div>
+                    <h1>docker 入门</h1>
+                    <h2 class="subheading"></h2>
+                    <span class="meta">
+                        
+                            Posted by 
+                            
+                                杨猛
+                             
+                            on 
+                            Friday, January 16, 2026
+                            
+                            
+                            
+                            
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+
+<article>
+    <div class="container">
+        <div class="row">
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                
+                <p>简单来说，“使用 Docker 部署项目”就是：<br>
+把你的应用程序 + 运行环境 + 配置依赖，一起打包成一个标准化的容器镜像，然后在任意支持 Docker 的环境中运行这个镜像，从而发布和交付你的项目。</p>
+<p>下面分几个层次来解释，会更清楚一些。</p>
+<p>一、不用 Docker 时的部署痛点</p>
+<p>传统部署方式通常是这样的：</p>
+<ol>
+<li>
+<p>在服务器上安装系统（如 Ubuntu）</p>
+</li>
+<li>
+<p>手动装各种环境：
+• JDK / Python / Node.js</p>
+<p>• MySQL / Redis / Nginx</p>
+</li>
+<li>
+<p>上传项目代码</p>
+</li>
+<li>
+<p>配置环境变量、配置文件</p>
+</li>
+<li>
+<p>启动服务</p>
+</li>
+</ol>
+<p>常见问题是：</p>
+<p>• “在我电脑上能跑，在服务器就报错”</p>
+<p>• 环境版本不一致（Python 3.8 vs 3.10）</p>
+<p>• 依赖冲突</p>
+<p>• 新机器部署慢、容易踩坑</p>
+<p>二、Docker 部署的核心思想</p>
+<p>Docker 做的事情可以概括为一句话：</p>
+<p>把“应用 + 它所需要的运行环境”整体打包，一次构建，到处运行。</p>
+<p>1️⃣ Docker 是什么？</p>
+<p>Docker 是一个容器化平台，它可以把应用封装在一个容器（Container）里。</p>
+<p>• 容器 ≈ 轻量级的虚拟机（但不是虚拟机）</p>
+<p>• 每个容器都有自己独立的运行环境</p>
+<p>• 容器之间互不影响</p>
+<p>三、Docker 部署项目的典型流程</p>
+<p>以一个简单的后端项目为例：</p>
+<ol>
+<li>编写 Dockerfile</li>
+</ol>
+<p>Dockerfile 是一个构建说明文件，告诉 Docker 如何打包你的项目。
+FROM openjdk:8
+WORKDIR /app
+COPY app.jar /app/app.jar
+EXPOSE 8080
+ENTRYPOINT [&ldquo;java&rdquo;,&quot;-jar&quot;,&ldquo;app.jar&rdquo;]</p>
+<p>含义是：</p>
+<p>• 使用 Java 8 作为基础环境</p>
+<p>• 复制项目 jar 包</p>
+<p>• 暴露端口</p>
+<p>• 启动时执行 java -jar</p>
+<ol start="2">
+<li>构建镜像（Image）</li>
+</ol>
+<p>docker build -t my-app:1.0 .</p>
+<p>这一步会生成一个镜像：</p>
+<p>• 镜像 = 应用的“快照”</p>
+<p>• 包含了代码 + 运行环境 + 依赖</p>
+<ol start="3">
+<li>运行容器（Container）</li>
+</ol>
+<p>docker run -d -p 8080:8080 my-app:1.0</p>
+<p>此时：</p>
+<p>• Docker 会启动一个容器</p>
+<p>• 项目就在容器中运行</p>
+<p>• 外部可以通过服务器的 8080 端口访问</p>
+<p>四、Docker 部署到底“解决了什么问题”</p>
+<p>问题 传统部署 Docker 部署</p>
+<p>环境不一致 经常出问题 完全一致</p>
+<p>依赖冲突 很难排查 容器隔离</p>
+<p>部署速度 慢 几秒启动</p>
+<p>回滚 麻烦 换镜像即可</p>
+<p>迁移 重新配环境 直接拷贝镜像</p>
+<p>五、Docker 部署 ≠ 只是“运行程序”</p>
+<p>更准确地说：</p>
+<p>Docker 部署 = 应用交付的标准化方式</p>
+<p>它不仅包含“运行”，还包括：</p>
+<p>• 构建（Build）</p>
+<p>• 分发（Push / Pull）</p>
+<p>• 运行（Run）</p>
+<p>• 扩容（多容器）</p>
+<p>• 编排（Kubernetes）</p>
+<p>六、什么时候适合用 Docker？</p>
+<p>✅ 适合的场景：</p>
+<p>• 后端服务（Java / Python / Go / Node）</p>
+<p>• 微服务架构</p>
+<p>• 需要频繁部署、测试、上线</p>
+<p>• 多环境（开发 / 测试 / 生产）一致性要求高</p>
+<p>❌ 不太适合：</p>
+<p>• 简单静态页面</p>
+<p>• 个人学习用的小脚本</p>
+<p>• 对性能极端敏感的场景（如高频交易）</p>
+<p>七、一句话总结</p>
+<p>使用 Docker 部署项目，就是把你的项目连同运行环境一起装进一个“集装箱”（容器），在任何地方都能以完全相同的方式运行。</p>
+
+
+                
+
+                
+                <hr>
+                <ul class="pager">
+                    
+                    <li class="previous">
+                        <a href="/2026/01/16/hugo/2026-01-16-hugo-github-pages-steps-by-steps/" data-toggle="tooltip" data-placement="top" title="Hugo &#43; GitHub Pages 搭建个人博客">&larr;
+                            Previous Post</a>
+                    </li>
+                    
+                    
+                </ul>
+                
+
+                
+
+
+
+
+<link href="https://xxx.xxx.com/dist/Artalk.css" rel="stylesheet" />
+<script src="https://xxx.xxx.com/dist/Artalk.js"></script>
+
+
+<div id="Comments"></div>
+
+<script>
+    Artalk.init({
+        el: '#Comments',
+        pageKey: 'https:\/\/irxvek-meng.github.io\/2026\/01\/16\/hugo\/2026-01-16-docker-started\/',
+        pageTitle: 'docker 入门',
+        server: 'https:\/\/xxx.xxx.com',
+        site: 'xxx blog',
+    })
+</script>
+
+
+            </div>
+
+            
+            
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <hr class="hidden-sm hidden-xs">
+                    <h5>
+                        <a class="catalog-toggle" href="#">CATALOG</a>
+                    </h5>
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+            
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                
+                
+
+                
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+                    <li>
+                        <a href="mailto:irxvek3x@gmail.com">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		           
+                    
+                    
+                    
+                    
+
+		            
+                    
+                    
+                    <li>
+                        <a target="_blank" href="https://github.com/irxvek-meng">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		            
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+            
+            
+            
+           
+                   <li>
+                       <a href='' rel="alternate" type="application/rss+xml" title="Meng Blog" >
+                           <span class="fa-stack fa-lg">
+                               <i class="fas fa-circle fa-stack-2x"></i>
+                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+                           </span>
+                       </a>
+                   </li>
+            
+             </ul>
+		<p class="copyright text-muted">
+                    Copyright &copy; Meng Blog 2026
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+    function loadAsync(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+
+
+
+
+
+<script>
+    
+    if($('#tag_cloud').length !== 0){
+        loadAsync("/js/jquery.tagcloud.js",function(){
+            $.fn.tagcloud.defaults = {
+                
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+
+<script>
+    loadAsync("https://cdn.jsdelivr.net/npm/fastclick@1.0.6/lib/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+
+
+
+
+<script type="text/javascript">
+    function generateCatalog(selector) {
+
+        
+        
+        
+        
+            _containerSelector = 'div.post-container'
+        
+
+        
+        var P = $(_containerSelector), a, n, t, l, i, c;
+        a = P.find('h1,h2,h3,h4,h5,h6');
+
+        
+        $(selector).html('')
+
+        
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#" + $(this).prop('id');
+            t = $(this).text();
+            c = $('<a href="' + i + '" rel="nofollow" title="' + t + '">' + t + '</a>');
+            l = $('<li class="' + n + '_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;
+    }
+
+    generateCatalog(".catalog-body");
+
+    
+    $(".catalog-toggle").click((function (e) {
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    
+
+
+    loadAsync("\/js\/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
