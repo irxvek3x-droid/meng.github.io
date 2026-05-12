@@ -205,102 +205,143 @@
                 post-container">
 
                 
-                <p>简单来说，“使用 Docker 部署项目”就是：<br>
-把你的应用程序 + 运行环境 + 配置依赖，一起打包成一个标准化的容器镜像，然后在任意支持 Docker 的环境中运行这个镜像，从而发布和交付你的项目。</p>
+                <p>简单来说，<strong>“使用 Docker 部署项目”<strong>就是：<br>
+把你的应用程序 + 运行环境 + 配置依赖，一起打包成一个</strong>标准化的容器镜像</strong>，然后在任意支持 Docker 的环境中运行这个镜像，从而发布和交付你的项目。</p>
 <p>下面分几个层次来解释，会更清楚一些。</p>
-<p>一、不用 Docker 时的部署痛点</p>
+<hr>
+<h2 id="一不用-docker-时的部署痛点">一、不用 Docker 时的部署痛点</h2>
 <p>传统部署方式通常是这样的：</p>
 <ol>
-<li>
-<p>在服务器上安装系统（如 Ubuntu）</p>
+<li>在服务器上安装系统（如 Ubuntu）</li>
+<li>手动装各种环境：
+<ul>
+<li>JDK / Python / Node.js</li>
+<li>MySQL / Redis / Nginx</li>
+</ul>
 </li>
-<li>
-<p>手动装各种环境：
-• JDK / Python / Node.js</p>
-<p>• MySQL / Redis / Nginx</p>
-</li>
-<li>
-<p>上传项目代码</p>
-</li>
-<li>
-<p>配置环境变量、配置文件</p>
-</li>
-<li>
-<p>启动服务</p>
-</li>
+<li>上传项目代码</li>
+<li>配置环境变量、配置文件</li>
+<li>启动服务</li>
 </ol>
 <p>常见问题是：</p>
-<p>• “在我电脑上能跑，在服务器就报错”</p>
-<p>• 环境版本不一致（Python 3.8 vs 3.10）</p>
-<p>• 依赖冲突</p>
-<p>• 新机器部署慢、容易踩坑</p>
-<p>二、Docker 部署的核心思想</p>
+<ul>
+<li><strong>“在我电脑上能跑，在服务器就报错”</strong></li>
+<li>环境版本不一致（Python 3.8 vs 3.10）</li>
+<li>依赖冲突</li>
+<li>新机器部署慢、容易踩坑</li>
+</ul>
+<hr>
+<h2 id="二docker-部署的核心思想">二、Docker 部署的核心思想</h2>
 <p>Docker 做的事情可以概括为一句话：</p>
-<p>把“应用 + 它所需要的运行环境”整体打包，一次构建，到处运行。</p>
-<p>1️⃣ Docker 是什么？</p>
-<p>Docker 是一个容器化平台，它可以把应用封装在一个容器（Container）里。</p>
-<p>• 容器 ≈ 轻量级的虚拟机（但不是虚拟机）</p>
-<p>• 每个容器都有自己独立的运行环境</p>
-<p>• 容器之间互不影响</p>
-<p>三、Docker 部署项目的典型流程</p>
+<blockquote>
+<p><strong>把“应用 + 它所需要的运行环境”整体打包，一次构建，到处运行。</strong></p></blockquote>
+<h3 id="1-docker-是什么">1️⃣ Docker 是什么？</h3>
+<p>Docker 是一个<strong>容器化平台</strong>，它可以把应用封装在一个**容器（Container）**里。</p>
+<ul>
+<li>容器 ≈ 轻量级的虚拟机（但不是虚拟机）</li>
+<li>每个容器都有自己独立的运行环境</li>
+<li>容器之间互不影响</li>
+</ul>
+<hr>
+<h2 id="三docker-部署项目的典型流程">三、Docker 部署项目的典型流程</h2>
 <p>以一个简单的后端项目为例：</p>
-<ol>
-<li>编写 Dockerfile</li>
-</ol>
-<p>Dockerfile 是一个构建说明文件，告诉 Docker 如何打包你的项目。
-FROM openjdk:8
-WORKDIR /app
-COPY app.jar /app/app.jar
-EXPOSE 8080
-ENTRYPOINT [&ldquo;java&rdquo;,&quot;-jar&quot;,&ldquo;app.jar&rdquo;]</p>
-<p>含义是：</p>
-<p>• 使用 Java 8 作为基础环境</p>
-<p>• 复制项目 jar 包</p>
-<p>• 暴露端口</p>
-<p>• 启动时执行 java -jar</p>
-<ol start="2">
-<li>构建镜像（Image）</li>
-</ol>
-<p>docker build -t my-app:1.0 .</p>
-<p>这一步会生成一个镜像：</p>
-<p>• 镜像 = 应用的“快照”</p>
-<p>• 包含了代码 + 运行环境 + 依赖</p>
-<ol start="3">
-<li>运行容器（Container）</li>
-</ol>
-<p>docker run -d -p 8080:8080 my-app:1.0</p>
-<p>此时：</p>
-<p>• Docker 会启动一个容器</p>
-<p>• 项目就在容器中运行</p>
-<p>• 外部可以通过服务器的 8080 端口访问</p>
-<p>四、Docker 部署到底“解决了什么问题”</p>
-<p>问题 传统部署 Docker 部署</p>
-<p>环境不一致 经常出问题 完全一致</p>
-<p>依赖冲突 很难排查 容器隔离</p>
-<p>部署速度 慢 几秒启动</p>
-<p>回滚 麻烦 换镜像即可</p>
-<p>迁移 重新配环境 直接拷贝镜像</p>
-<p>五、Docker 部署 ≠ 只是“运行程序”</p>
+<h3 id="1-编写-dockerfile">1. 编写 <code>Dockerfile</code></h3>
+<p><code>Dockerfile</code> 是一个<strong>构建说明文件</strong>，告诉 Docker 如何打包你的项目。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-dockerfile" data-lang="dockerfile"><span style="display:flex;"><span><span style="color:#ff79c6">FROM</span><span style="color:#f1fa8c"> openjdk:8</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">WORKDIR</span><span style="color:#f1fa8c"> /app</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">COPY</span> app.jar /app/app.jar
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">EXPOSE</span><span style="color:#f1fa8c"> 8080</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff79c6">ENTRYPOINT</span> [<span style="color:#f1fa8c">&#34;java&#34;</span>,<span style="color:#f1fa8c">&#34;-jar&#34;</span>,<span style="color:#f1fa8c">&#34;app.jar&#34;</span>]
+</span></span></code></pre></div><p>含义是：</p>
+<ul>
+<li>使用 Java 8 作为基础环境</li>
+<li>复制项目 jar 包</li>
+<li>暴露端口</li>
+<li>启动时执行 <code>java -jar</code></li>
+</ul>
+<hr>
+<h3 id="2-构建镜像image">2. 构建镜像（Image）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker build -t my-app:1.0 .
+</span></span></code></pre></div><p>这一步会生成一个<strong>镜像</strong>：</p>
+<ul>
+<li>镜像 = 应用的“快照”</li>
+<li>包含了代码 + 运行环境 + 依赖</li>
+</ul>
+<hr>
+<h3 id="3-运行容器container">3. 运行容器（Container）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -d -p 8080:8080 my-app:1.0
+</span></span></code></pre></div><p>此时：</p>
+<ul>
+<li>Docker 会启动一个容器</li>
+<li>项目就在容器中运行</li>
+<li>外部可以通过服务器的 8080 端口访问</li>
+</ul>
+<hr>
+<h2 id="四docker-部署到底解决了什么问题">四、Docker 部署到底“解决了什么问题”</h2>
+<table>
+  <thead>
+      <tr>
+          <th>问题</th>
+          <th>传统部署</th>
+          <th>Docker 部署</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>环境不一致</td>
+          <td>经常出问题</td>
+          <td>完全一致</td>
+      </tr>
+      <tr>
+          <td>依赖冲突</td>
+          <td>很难排查</td>
+          <td>容器隔离</td>
+      </tr>
+      <tr>
+          <td>部署速度</td>
+          <td>慢</td>
+          <td>几秒启动</td>
+      </tr>
+      <tr>
+          <td>回滚</td>
+          <td>麻烦</td>
+          <td>换镜像即可</td>
+      </tr>
+      <tr>
+          <td>迁移</td>
+          <td>重新配环境</td>
+          <td>直接拷贝镜像</td>
+      </tr>
+  </tbody>
+</table>
+<hr>
+<h2 id="五docker-部署--只是运行程序">五、Docker 部署 ≠ 只是“运行程序”</h2>
 <p>更准确地说：</p>
-<p>Docker 部署 = 应用交付的标准化方式</p>
+<blockquote>
+<p><strong>Docker 部署 = 应用交付的标准化方式</strong></p></blockquote>
 <p>它不仅包含“运行”，还包括：</p>
-<p>• 构建（Build）</p>
-<p>• 分发（Push / Pull）</p>
-<p>• 运行（Run）</p>
-<p>• 扩容（多容器）</p>
-<p>• 编排（Kubernetes）</p>
-<p>六、什么时候适合用 Docker？</p>
+<ul>
+<li>构建（Build）</li>
+<li>分发（Push / Pull）</li>
+<li>运行（Run）</li>
+<li>扩容（多容器）</li>
+<li>编排（Kubernetes）</li>
+</ul>
+<hr>
+<h2 id="六什么时候适合用-docker">六、什么时候适合用 Docker？</h2>
 <p>✅ 适合的场景：</p>
-<p>• 后端服务（Java / Python / Go / Node）</p>
-<p>• 微服务架构</p>
-<p>• 需要频繁部署、测试、上线</p>
-<p>• 多环境（开发 / 测试 / 生产）一致性要求高</p>
+<ul>
+<li>后端服务（Java / Python / Go / Node）</li>
+<li>微服务架构</li>
+<li>需要频繁部署、测试、上线</li>
+<li>多环境（开发 / 测试 / 生产）一致性要求高</li>
+</ul>
 <p>❌ 不太适合：</p>
-<p>• 简单静态页面</p>
-<p>• 个人学习用的小脚本</p>
-<p>• 对性能极端敏感的场景（如高频交易）</p>
-<p>七、一句话总结</p>
-<p>使用 Docker 部署项目，就是把你的项目连同运行环境一起装进一个“集装箱”（容器），在任何地方都能以完全相同的方式运行。</p>
+<ul>
+<li>简单静态页面</li>
+<li>个人学习用的小脚本</li>
+<li>对性能极端敏感的场景（如高频交易）</li>
+</ul>
 
                 
 
